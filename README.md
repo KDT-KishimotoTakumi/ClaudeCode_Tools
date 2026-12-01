@@ -19,7 +19,8 @@ ClaudeCode_Tools/
 │   ├── unity-workflow/SKILL.md
 │   ├── unreal-workflow/SKILL.md
 │   ├── dxlib-workflow/SKILL.md
-│   └── speckit-setup/         # Spec Kit 導入（SKILL.md / hermes.md）
+│   ├── speckit-setup/         # Spec Kit 導入（SKILL.md / hermes.md）
+│   └── unity-cli-setup/       # unity-cli 導入（Unity Editor を CLI で操作）
 └── templates/
     └── .claude/
         └── settings.json      # プロジェクト用設定テンプレート
@@ -79,3 +80,14 @@ Copy-Item skills\* "$proj\.claude\skills\" -Recurse
 ```
 
 導入したいプロジェクトのルートで実行します。Specify CLI の確認、`specify init --here --integration <統合>`、検証までを行います。導入後は `/speckit-constitution` → `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement` の順に使います。
+
+## unity-cli の導入
+
+Claude Code から Unity Editor を操作する [unity-cli](https://github.com/akiojin/unity-cli)（MIT）を導入するスキル `unity-cli-setup` を用意しています。`Packages/manifest.json` を書き換えるなど副作用があるため、手動呼び出し専用です。
+
+```
+/unity-cli-setup                # CLI 本体 + Unity 側 bridge + 接続確認
+/unity-cli-setup --with-skills  # 上記に加えて unity-cli の公式スキルをプロジェクトへ配置
+```
+
+Unity プロジェクトのルートで実行します。CLI のインストール（SHA256 検証つきの公式インストーラー）、`unity-cli setup --launch-editor` による bridge の導入、`system ping` と `bridge status` によるバージョン一致の確認までを行います。
